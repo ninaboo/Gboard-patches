@@ -1,0 +1,39 @@
+name: Build test bundle
+
+# One-tap build for testing on a fork: builds the .mpp and attaches it to a
+# pre-release you can download on your phone and import into Morphe.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build .mpp
+    permissions:
+      contents: write
+      packages: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build
+        env:
+          GITHUB_ACTOR: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.MORPHE_PACKAGES_TOKEN }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :patches:buildAndroid
+
+      - name: Publish test release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: test-build-${{ github.run_number }}
+          name: Test build ${{ github.run_number }}
+          prerelease: true
+          files: patches/build/libs/patches-*.mpp
