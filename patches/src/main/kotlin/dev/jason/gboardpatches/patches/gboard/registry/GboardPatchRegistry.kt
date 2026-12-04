@@ -134,6 +134,21 @@ val gboardKeypressHapticsPatch = gboardPublicResourcePatch(
         dev.jason.gboardpatches.patches.gboard.features.keypresshaptics.gboardKeypressHapticsFlagValuePatch)
 }
 
+@Suppress("unused")
+val gboardCustomKeySoundPatch = gboardPublicResourcePatch(
+    featureId = "custom_key_sound",
+    name = "Custom Key Sound",
+    description = "以自訂音效取代 Gboard 的按鍵音，可分別設定空白鍵、刪除鍵與 Enter 鍵\n" +
+        "Replace Gboard's keypress click with your own sounds, with optional sounds " +
+        "for Space, Delete, and Enter.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+    dependsOn(gboardPatchesSettingsPatch,
+        dev.jason.gboardpatches.patches.gboard.features.customkeysound.gboardCustomKeySoundFeatureMarkerPatch,
+        dev.jason.gboardpatches.patches.gboard.features.customkeysound.gboardCustomKeySoundBytecodePatch)
+}
+
 private fun gboardPublicResourcePatch(
     featureId: String,
     name: String,
@@ -1003,6 +1018,7 @@ object GboardPublishedPatchCatalog {
         gboardAiWritingToolsPatch,
         gboardLanguageModelVersionsPatch,
         gboardKeypressHapticsPatch,
+        gboardCustomKeySoundPatch,
         gboardOcrScanTextPatch,
         gboardSettingsHomepagePatch,
         gboardLatinGlobeKeyIgnoreIntervalPatch,

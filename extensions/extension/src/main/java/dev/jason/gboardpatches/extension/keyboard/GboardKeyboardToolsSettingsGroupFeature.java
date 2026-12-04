@@ -1,6 +1,7 @@
 package dev.jason.gboardpatches.extension.keyboard;
 
 import android.content.Context;
+import dev.jason.gboardpatches.extension.customkeysound.GboardCustomKeySoundSettingsFeature;
 import dev.jason.gboardpatches.extension.keypresshaptics.GboardKeypressHapticsSettingsFeature;
 
 import java.util.Arrays;
@@ -52,6 +53,7 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardCalculatorSettingsFeature(context),
                         new GboardSwipeDismissSettingsFeature(context),
                         new GboardKeypressHapticsSettingsFeature(context),
+                        new GboardCustomKeySoundSettingsFeature(context),
                         new GboardShiftDeleteSettingsFeature(context)));
     }
 

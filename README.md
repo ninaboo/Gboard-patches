@@ -75,6 +75,12 @@ Import custom ZIP themes and beautiful themes from the official Rboard repositor
 </details>
 
 <details>
+  <summary><code>Custom Key Sound</code></summary>
+
+  Replace Gboard's keypress click with your own audio clips, with optional separate sounds for Space, Delete, and Enter and an adjustable volume. Requires Gboard's Sound on keypress setting.
+</details>
+
+<details>
   <summary><code>Long-Press Editing Shortcuts</code></summary>
 
   Add Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts to English QWERTY and Zhuyin, with an optional globe-key drag gesture that follows the same physical key positions across supported alphabet layouts.

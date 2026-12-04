@@ -1558,6 +1558,28 @@
       ]
     },
     {
+      "feature_id": "custom_key_sound",
+      "public_patch_name": "Custom Key Sound",
+      "feature_marker": "dev.jason.gboardpatches.feature.custom_key_sound",
+      "target_family_ids": [],
+      "migration_scope": "version-neutral-extension",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customkeysound/GboardCustomKeySoundBytecodePatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/customkeysound/GboardCustomKeySoundFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "custom_key_sound.resources",
+          "anchor_family_id": "resource_only",
+          "phase": "resource",
+          "order": 310,
+          "required_bindings": [],
+          "runtime_calls": []
+        }
+      ]
+    },
+    {
       "feature_id": "lan_ftp_server",
       "public_patch_name": "FTP Server",
       "feature_marker": "dev.jason.gboardpatches.feature.lan_ftp_server",
