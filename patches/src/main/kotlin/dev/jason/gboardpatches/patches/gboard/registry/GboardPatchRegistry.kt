@@ -151,7 +151,7 @@ val gboardCustomKeySoundPatch = gboardPublicResourcePatch(
     description = "以自訂音效取代 Gboard 的按鍵音，可分別設定空白鍵、刪除鍵與 Enter 鍵\n" +
         "Replace Gboard's keypress click with your own sounds, with optional sounds " +
         "for Space, Delete, and Enter.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(gboardPatchesSettingsPatch,
