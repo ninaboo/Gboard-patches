@@ -1,7 +1,8 @@
 name: Build test bundle
 
-# One-tap build for testing on a fork: builds the .mpp and attaches it to a
-# pre-release you can download on your phone and import into Morphe.
+# One-tap build for testing on a fork: builds the .mpp, publishes it as a
+# release, and points patches-bundle.json at it so Morphe can add this
+# repository directly as a patch source.
 on:
   workflow_dispatch:
 
@@ -30,10 +31,48 @@ jobs:
           chmod +x ./gradlew
           ./gradlew :patches:buildAndroid
 
-      - name: Publish test release
+      - name: Find built bundle
+        id: bundle
+        run: |
+          file=$(ls patches/build/libs/patches-*.mpp | head -n 1)
+          test -n "$file"
+          echo "path=$file" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$file")" >> "$GITHUB_OUTPUT"
+          base=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*//p' gradle.properties | head -n 1 | tr -d '[:space:]')
+          echo "version=${base}-custom.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      # Not a prerelease, so Morphe sees it as this fork's latest release.
+      - name: Publish release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: test-build-${{ github.run_number }}
           name: Test build ${{ github.run_number }}
-          prerelease: true
-          files: patches/build/libs/patches-*.mpp
+          body: Custom Key Sound test build ${{ steps.bundle.outputs.version }}.
+          files: ${{ steps.bundle.outputs.path }}
+
+      # Point patches-bundle.json at this fork's release so Morphe can use the
+      # repository itself as a patch source.
+      - name: Update patches-bundle.json
+        env:
+          VERSION: ${{ steps.bundle.outputs.version }}
+          URL: https://github.com/${{ github.repository }}/releases/download/test-build-${{ github.run_number }}/${{ steps.bundle.outputs.name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          path = "patches-bundle.json"
+          with open(path, encoding="utf-8") as f:
+              bundle = json.load(f)
+          bundle["version"] = os.environ["VERSION"]
+          bundle["download_url"] = os.environ["URL"]
+          bundle["signature_download_url"] = ""
+          bundle["created_at"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S")
+          bundle["description"] = "Custom Key Sound test build " + os.environ["VERSION"] + "."
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(bundle, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patches-bundle.json
+          git commit -m "chore: point patches-bundle.json at test build ${{ github.run_number }}"
+          git push origin HEAD:${{ github.ref_name }}
